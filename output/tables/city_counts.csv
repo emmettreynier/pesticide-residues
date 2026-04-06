@@ -1,0 +1,829 @@
+COLLECTION SITE CITY,n_samples
+"Los Angeles, CA 90021",420
+Los Angeles,281
+"Vernon,  90058",240
+Vernon,219
+Sacramento,192
+"Los Angeles,  90021",169
+"Vernon, CA 90058",166
+Fresno,162
+"Oakland, CA 94607",160
+"San Francisco, CA 94124",139
+"Los Angeles, 90021",122
+"Oakland, 94607",118
+Bakersfield,102
+"Roseville, 95678",101
+Merced,100
+"Roseville, CA 95678",98
+"Rancho Cordova, CA 95670",93
+"South San Francisco, CA 94080",90
+Modesto,90
+"Stockton, CA 95206",84
+"Sacramento, CA 95811",82
+"Los Angeles, CA 90023",80
+Roseville,72
+Oakland,72
+"S San Francisco, 94080",71
+"West Sacramento, CA 95691",69
+"Tracy, CA 95377",69
+"Modesto, CA 95350",67
+"Folsom, CA 95630",65
+"San Francisco, 94124",65
+Rancho Cordova,64
+Davis,63
+Visalia,61
+"Merced, CA 95340",59
+City of Industry,58
+"Los Angeles, CA 90058",56
+Stockton,56
+"Sloughhouse, CA 95683",56
+"South San Francisco, 94080",56
+"Sonora, CA 95370",55
+"Chula Vista, 91911",55
+Dixon,55
+"Fresno, CA 93727",54
+"Santa Fe Springs, CA 90670",54
+South San Francisco,54
+"Dixon, 95620",49
+"Turlock, CA 95380",48
+"Hanford, CA 93230",48
+West Sacramento,47
+"Sacramento, CA 95834",46
+San Francisco,46
+"Porterville, CA 93257",45
+Commerce,45
+Madera,45
+Elk Grove,45
+"Sacramento, CA 95823",44
+"Elk Grove,  95758",44
+Riverside,44
+"Monterey, CA 93940",43
+"Fresno, CA 93720",43
+"Madera, CA 93637",42
+"Merced,  95340",42
+Turlock,41
+"Vernon, 90058",40
+"Sacramento, 95826",40
+"Sacramento, 95822",40
+"Madera, CA 93638",39
+"Anaheim, CA 92801",39
+"Westminster, CA 92683",39
+"Davis, CA 95618",39
+Santa Fe Springs,37
+"Sacramento, CA 95826",37
+"Sacramento,  95837",37
+"San Jose, CA 95122",36
+"Dixon, CA 95620",36
+"Turlock,  95380",36
+"Madera,  93637",36
+"Tulare,  93274",36
+"Merced,  95341",36
+Tulare,36
+Auburn,36
+"Livingston, CA 95334",33
+"Los Angeles,  90023",33
+Salinas,33
+Ceres,33
+"Mariposa, CA 95338",32
+"Bakersfield,  93304",32
+"Commerce,  90040",31
+"City of Industry, CA 91746",30
+"Tulare, CA 93274",30
+"Bakersfield, CA 93311",30
+"South San Francisco, CA  94080",30
+"Monterey,  93940",30
+"San Jose,  95112",30
+"Hanford,  93230",30
+"Hollister,  95023",30
+"Watsonville, CA 95076",29
+"Jackson, CA 95642",29
+"Sacramento, CA 95818",29
+"Bakersfield, CA 93304",29
+"Modesto, 95350",29
+"Plymouth, 95669",29
+"Sonora, 95370",29
+"Los Angeles,  90058",29
+"Fresno,  93721",29
+West Sacramento 95691,29
+South El Monte,29
+Folsom,29
+"Commerce, CA 90040",28
+"Oakhurst, CA 93644",28
+"Hollister, CA 95023",28
+"Bakersfield, CA 93307",28
+Tracy 95377,28
+"Ontario, CA 91761",27
+"Modesto, CA 95351",27
+"Folsom,  95630",27
+"Sacramento,  95818",27
+"Rancho Cordova,  95670",27
+"San Francisco,   94124",27
+"Auburn, 95603",27
+"Sacramento, 95819",27
+Sacramento 95828,27
+Costa Mesa,27
+Sonora,27
+Chico,27
+Sloughhouse,27
+Pleasant Grove,27
+VERNON CA 90058,26
+"Colton, CA 92324",26
+"Sacramento, CA 95822",26
+"Salinas, CA 93901",26
+"Riverside,  92508",26
+"Fresno,  93720",26
+Fullerton,26
+"Bakersfield, CA 93308",25
+"South El Monte, CA 91733",25
+"Visalia, CA 93291",25
+Westminster,25
+"Fresno, CA 93702",24
+"Fresno,  93727",24
+Porterville,24
+Monterey,24
+Los Banos,24
+Watsonville,24
+San Jose,24
+Hollister,24
+Oakdale,24
+"Visalia, CA 93292",23
+"Ceres, CA 95307",23
+"Merced, 95341",23
+"Madera, 93638",23
+"Modesto,  95351",23
+"Sacramento, CA 95864",22
+"Sacramento, 95834",22
+"Stockton, 95206",22
+"Rancho Cordova, 95670",22
+South San Francisco 94080,22
+San Francisco 94124,22
+"Modesto,  95350",22
+"Anaheim,  92801",22
+"Bakersfield, CA 93313",21
+"Salinas, CA 93905",21
+"Sacramento, 95820",21
+"Fresno,  93711",21
+"Oakhurst,  93644",21
+"Porterville,  93257",21
+Hanford,21
+"VERNON, CA 90058",20
+"Buena Park, CA 90620",20
+"Sanger, CA 93657",20
+"South San Francisco, CA 94083",20
+"Chico, CA 95926",20
+Oakland 94607,20
+"Merced, CA 95341",20
+"Fontana,  92335",20
+Sacramento 95823,20
+Anaheim,19
+"Cameron Park, CA 95682",19
+"SACRAMENTO, CA 95834",19
+"Los Angeles, 90023",19
+Pleasant Grove 95668,19
+Plymouth,19
+"Sacramento,  95811",19
+"Chico,  95926",19
+Buena Park,19
+Cameron Park,19
+"Los Banos, CA 93635",18
+"Reedley, CA 93654",18
+"Santa Ana, CA 92705",18
+"Brea, CA 92821",18
+"Atwater, CA 95301",18
+"Auburn, CA 95603",18
+"Elk Grove, CA  95757",18
+"Colusa, CA 95932",18
+"Fresno, CA 93705",18
+"Sacramento, CA 95820",18
+"Los Angeles,  90001",18
+"Rialto,  92376",18
+"Los Banos,  93635",18
+"Colton,  92324",18
+"Corcoran,  93212",18
+"Placerville,  95667",18
+"Jackson,  95642",18
+"Watsonville,  95076",18
+"Cameron Park, 95682",18
+North Highlands 95660,18
+"Sloughhouse,  95683",18
+"Sacramento,  95834",18
+Richmond 94806,18
+Mira Loma,18
+Oakhurst,18
+Santa Ana,18
+Chula Vista,18
+San Bernardino,18
+Garden Grove,18
+Lemoore,18
+Coalinga,18
+Kerman,18
+Sebastopol,18
+Lodi,18
+Vallejo,18
+North Highlands,18
+Jackson,18
+Durham,18
+Tracy,18
+"Greenfield, CA 93927",17
+"King City, CA 93930",17
+"Sacramento, CA 95816",17
+"Visalia, CA 93277",17
+"Merced, CA 95348",17
+"Fresno, CA 93710",17
+"Reedley,  93654",17
+Ontario,17
+Eureka,17
+"Visalia, 93291",16
+"Fresno, CA 93726",16
+"Santa Fe Springs,  90670",16
+"Fresno, CA 93227",15
+"Moreno Valley, CA 92555",15
+"Selma, CA 93662",15
+"Sylmar, CA 91342",15
+"Carson,  90745",15
+"Compton,  90220",15
+"South El Monte,  91733",15
+"Riverside,  92507",15
+"Clovis,  93612",15
+"Lemoore,  93245",15
+Milpitas,15
+Selma,15
+"Commerce, CA 90022",14
+"Anaheim, CA 92807",14
+"Chino, CA 91710",14
+"Clovis, CA 93611",14
+"Arvin, CA 93203",14
+"Modesto, CA 95358",14
+"Monterey, 93940",14
+"Hollister, 95023",14
+"Hanford, 93230",14
+"Bakersfield, 93308",14
+"Sacramento, 95818",14
+"Tulare, 93274",14
+"Irwindale, CA 91706",14
+"City of Industry,  91746",14
+San Juan Capistrano,14
+"Redlands, CA 92373",13
+"Corcoran, CA 93212",13
+"Riverside, CA 92507",13
+"Los Angeles, CA 90001",13
+"West Sacramento, CA  95691",13
+"Maywood, CA 90270",13
+"Fresno, 93720",13
+"Kerman, CA 93630",13
+"Brea,  92821",13
+"Bakersfield, CA 93306",12
+"City of Industry, CA 91748",12
+"Mira Loma, CA 91752",12
+"Pico Rivera, CA 90660",12
+"Coalinga, CA 93210",12
+"Gilroy, CA 95020",12
+"San Jose, CA 95112",12
+"San Francisco, CA  94124",12
+"Delano, CA 93215",12
+"Atwater, 95301",12
+"Milpitas,  95035",12
+"Visalia,  93277",12
+"Bakersfield,  93308",12
+"Salinas,  93906",12
+"Modesto,  95355",12
+"Winton,  95388",12
+"Selma,  93662",12
+"Coalinga,  93210",12
+"Woodlake,  93286",12
+"Bakersfield,  93311",12
+"Fresno,  93702",12
+"Fresno,  93710",12
+"Mariposa,  95338",12
+"Livingston, 95334",12
+"Bakersfield,  93313",12
+Colton,12
+La Mirada,12
+Newman,12
+Delano,12
+Livingston,12
+Atwater,12
+Shafter,12
+"Walnut, CA 91789",11
+"San Juan Capistrano, CA 92675",11
+"Exeter, CA 93221",11
+"Milpitas, CA 95035",11
+"Pittsburg, CA 94565",11
+"North Highlands, 95660",11
+"Visalia, 93277",11
+"Folsom, 95630",11
+"Rocklin, CA 95677",11
+"OAKLAND, CA 94607",11
+"Jackson, 95642",11
+"Greenfield,  93927",11
+"Maywood,  90270",11
+"Visalia,  93291",11
+"Westminster,  92683",11
+"Mira Loma,  91752",11
+"Atwater,  95301",11
+"San Jose,  95122",11
+Corona,11
+Arvin,11
+"Fontana, CA 92335",10
+"Yuba City, 95993",10
+"Sacramento, CA  95811",10
+"San Bernardino, 92408",10
+"Commerce, 90040",10
+"Fullerton,  92833",10
+"Vallejo, 94590",10
+Newcastle,10
+"ONTARIO, CA 91761",9
+"Compton, CA 90220",9
+"Rialto, CA 92376",9
+"Riverside, CA 92508",9
+"Jurupa Valley, CA 91752",9
+"Poway, CA 92064",9
+"San Bernardino, CA 92401",9
+"Riverside, CA 92518",9
+"Gardena, CA 90248",9
+"Los Angeles, CA 90012",9
+"Rancho Cordova, CA 95742",9
+"Gridley, CA 95948",9
+"Marysville, CA 95901",9
+"Fairfield, CA 94590",9
+"Lodi, CA 95240",9
+"Plymouth, CA 95669",9
+"North Highlands, CA 95660",9
+"Sacramento, CA 95819",9
+"Clovis, CA 93612",9
+"Durham, CA 95938",9
+"South Gate, CA 90280",9
+"Tracy, 95377",9
+"Merced, 95340",9
+"So. San Francisco,  94080",9
+"Fullerton, CA 92832",9
+"Sacramento, CA 95828",9
+"Folsom, CA 95603",9
+"Sacramento, CA 95832",9
+"Vallejo, CA 94590",9
+"Sacramento, CA 95831",9
+Cameron Park 95682,9
+"Sacramento, CA 95827",9
+Sacramento 95816,9
+"Corona, CA 92879",9
+"Fullerton, CA 92836",9
+Sacramento 95834,9
+Dixon 95620,9
+Roseville 95678,9
+"Sacramento, CA  95834",9
+"Folsom, CA  95630",9
+"Elk Grove, CA  95758",9
+"San Diego,  92154",9
+"Rosemead,  91770",9
+"Ontario,  91761",9
+"Garden Grove,  92840",9
+"Delano,  93215",9
+"Costa Mesa,  92627",9
+"San Bernardino,  92408",9
+Woodland 95695,9
+"Sacramento, 95816",9
+Sacramento 95820,9
+"Rancho Cordova, 93307",9
+"Sacramento,  95832",9
+Stockton 95206,9
+"Pittsburg, 94565",9
+Sacramento 95817,9
+"Davis,  95616",9
+Sacramento 95826,9
+Sacramento 95833,9
+"Vacaville, 95688",9
+"Davis,  95618",9
+"Pleasanton,  94588",9
+"Roseville, 95747",9
+"Novato, 94945",9
+"Davis, 95616",9
+"Napa, 94559",9
+"San Rafael, 94903",9
+"Sacramento, 95825",9
+Sacramento 95831,9
+Torrance,9
+Kingsburg,9
+Maywood,9
+San Juan Bautista,9
+Wasco,9
+Napa,9
+Woodland,9
+Citrus Heights,9
+Placerville,9
+Grass Valley,9
+Arcata,9
+Antelope,9
+Novato,9
+Manteca,9
+Lathrop,9
+Angels Camp,9
+Fairfield,9
+Soledad,9
+Yuba City,9
+Richmond,9
+COLTON CA 92324,8
+"San Bernardino, CA 92408",8
+"Long Beach, CA 90803",8
+"El Monte, CA 91732",8
+"Fullerton, CA 92831",8
+"Union City, CA  94587",8
+"Stockton, CA 95207",8
+"Pleasant Grove, CA 95668",8
+"Fullerton, CA 92833",8
+"Whittier, CA 90606",8
+"Lemoore, CA 93245",8
+"Ceres, 95307",8
+"San Jose, 95112",8
+"Bakersfield, 93307",8
+"Merced, 95348",8
+"Arvin, 93203",8
+"San Diego, 92113",8
+"Soledad, 93960",8
+"Milpitas, 95035",8
+"San Francisco, Ca. 94124",8
+"Pleasant Grove, 95668",8
+"Sacramento, CA  95821",8
+"Davis, CA  95618",8
+"City of Industry,  91748",8
+"Gardena,  90248",8
+Sylmar,8
+Ridgecrest,8
+"Bell, CA 90201",7
+"City of Industry, CA 91774",7
+"Norwalk, CA 90650",7
+"Bakersfield, CA 93301",7
+"Orosi, CA 93647",7
+"Bakersfield, CA 93309",7
+"Yuba City, CA 95993",7
+"Costa Mesa, CA 92627",7
+"Kingsburg, CA 93631",7
+"Morgan Hill, CA 95037",7
+"Fresno, CA 93722",7
+"Delano, 93215",7
+"San Jose, 95122",7
+"South El Monte, 91733",7
+"Coalinga, 93210",7
+"Modesto, 95351",7
+"Selma, 93662",7
+"Los Banos, 93635",7
+"Salinas, 93905",7
+"Capitola, 95010",7
+"Fresno, CA 93711",7
+"Castroville, CA 95012",7
+"Riverbank, CA 95367",7
+"San Jose, CA 95148",7
+"City of Industry, CA 91745",7
+"Oakland, CA  97305",7
+"Norwalk,  90650",7
+"Bakersfield,  93307",7
+"Sylmar,  91342",7
+"Anaheim,  90623",7
+Pico Rivera,7
+Los Alamitos,7
+"Patterson, CA 95363",6
+"Scotts Valley, CA 95066",6
+"Tehachapi, CA 93561",6
+"Chowchilla, CA 93610",6
+"Modesto, CA 95354",6
+"Los Alamitos, CA 90720",6
+"Wasco, CA 93280",6
+"Rosemead, CA 91770",6
+"Oakdale, CA 95361",6
+"Salinas, CA 93906",6
+"Tustin, CA 92780",6
+"Soledad, CA 93960",6
+"Norco, CA 92860",6
+"Bakersfield, CA 93314",6
+"Cupertino, CA 95014",6
+"Fresno, CA 93706",6
+"Del Rey Oaks, CA 93940",6
+"La Mirada, CA 90638",6
+"Huntington Beach, 92647",6
+"Soquel, 95073",6
+"Salinas, 93906",6
+"City of Industry, CA 91744",6
+"Dinuba, CA 93618",6
+"San Jose, CA 95129",6
+"Newman, CA 95360",6
+"Lake Isabella, CA 93240",6
+Sacramento 95818,6
+"Taft, CA 93268",6
+"San Jose, CA 95113",6
+"Parlier, CA 93648",6
+"Torrance, CA 90501",6
+"West Hollywood, CA 90046",6
+"Felton, CA 95018",6
+"Commerce,  90023",6
+"Fresno,  93726",6
+"Bell,  90201",6
+"Corona,  92879",6
+"Merced,  95348",6
+"Exeter,  93221",6
+"City of Industry,  91745",6
+"Gilroy,  95020",6
+"Fresno,  93705",6
+"Kerman, 93630",6
+"Whittier,  90606",6
+"Bakersfield,  93312",6
+"King City,  93930",6
+"Pico Rivera,  90660",6
+"Poway,  92064",6
+"Irwindale,  91706",6
+"Gonzales,  93926",6
+"Moreno Valley,  92555",6
+"Sanger,  93657",6
+"Fresno,  93722",6
+"Arvin,  93203",6
+"Brawley,  92227",6
+"Calexico,  92231",6
+"Ridgecrest,  93555",6
+"Bakersfield,  93306",6
+"Lake Isabella, 93240",6
+"San Jose,  95124",6
+"Modesto,  95356",6
+"Ceres,  95307",6
+"Salinas,  93901",6
+"Clovis,  93611",6
+"Oakdale,  95361",6
+"Newman,  95360",6
+"San Jose,  95109",6
+El Centro,6
+Yorba Linda,6
+Dinuba,6
+Irwindale,6
+Greenfield,6
+Compton,6
+Gardena,6
+Exeter,6
+Whittier,6
+Clovis,6
+King City,6
+Morgan Hill,6
+Gonzales,6
+Woodlake,6
+Sun Valley,6
+Corcoran,6
+Mariposa,6
+Carmel-By-The-Sea,6
+Sanger,6
+Waterford,6
+Winton,6
+LOS ANGELES CA 90058,5
+"Banning, CA 92220",5
+"Bellflower, CA 90706",5
+"Los Angeles, 90033",5
+"Riverside, 92518",5
+"Rialto, 92376",5
+"Moreno Valley, CA 92557",5
+"Los Angeles,  90033",5
+"Los Angeles,  93263",5
+"Banning,  92220",5
+"Buena Park,  90620",5
+"City of Industry,  91744",5
+"Santa Ana,  92705",5
+"Upland,  91786",5
+"Loma Linda,  92354",5
+"Norco,  92860",5
+"Salinas,  93905",5
+"San Jose,  95131",5
+"Bakersfield, 93305",5
+Tustin,5
+Walnut,5
+Cudahy,5
+Huntington Park,5
+Rialto,5
+San Diego,5
+San Marcos,5
+Poway,5
+Dominguez Hills,5
+"Corona, CA",4
+"Monterey Park, CA 91754",4
+"Manhattan Beach, CA 90266",4
+"Downey, CA 90240",4
+"Anaheim, CA 92806",4
+"Stockton, CA  95206",4
+"Buena Park, CA 90621",4
+"Sunnyvale, CA 94085",4
+"Garden Grove, CA 92840",4
+"Ontario, CA 91786",4
+"Riverside, 92508",4
+"Los Angeles, 90058",4
+"Fontana, 92336",4
+"Fullerton, 92833",4
+"Anaheim, 92802",4
+"Anaheim, 92801",4
+"Orange, CA 92865",4
+"Gardena, CA 90249",4
+Plymouth 95620,4
+"Beaumont,  92223",4
+"Buena Park,  90621",4
+"Bassett,  91746",4
+"Los Alamitos,  90720",4
+"Chino,  91710",4
+"Walnut,  91789",4
+"El Monte,  91732",4
+"San Juan Capistrano,  92675",4
+"Fullerton,  92836",4
+"Redlands,  92373",4
+"San Jose,  95148",4
+"San Jose,  95113",4
+Holtville,4
+Fountain Valley,4
+Hacienda Heights,4
+Irvine,4
+Brea,4
+Fontana,4
+Escondido,4
+Bell,4
+Azusa,4
+Covina,4
+Redlands,4
+Cardiff-by-the-Sea,4
+Vista,4
+LOS ANGELES CA 90021,3
+BELL CA 90201,3
+"Pomona, CA 91766",3
+"Anaheim, CA 92804",3
+"Fountain Valley, CA 92708",3
+"Riverside, CA 92504",3
+"Riverside, CA 92505",3
+"Redondo Beach, CA 90278",3
+"Artesia, CA 90701",3
+"Irvine, 92618",3
+"Commerce, 90023",3
+"Irwindale, 91706",3
+"Los Angeles, 90001",3
+"Los Angeles, 90013",3
+"Anaheim, 92806",3
+"Los Angeles, CA 90027",3
+"Bassett, CA 91746",3
+"Oakland, Ca. 94607",3
+"Sun Valley, CA 91352",3
+"Whittier, CA 90605",3
+Plymouth 95669,3
+"Long Beach,  90806",3
+"Whittier,  90603",3
+"Los Angeles,  90040",3
+"Riverside,  92509",3
+"Escondido,  92029",3
+"Montebello,  90640",3
+"Sun Valley,  91352",3
+"Fresno,  93704",3
+"Azusa,  91702",3
+"Riverside,  92518",3
+"Fresno,  93703",3
+"San Diego,  92102",3
+"Corona,  92883",3
+"Fresno,  93725",3
+Norco,3
+Upland,3
+Monterey Park,3
+Rosemead,3
+Norwalk,3
+Chino,3
+"COLTON, CA 92324",2
+"Los Angeles, CA 90017",2
+"Kings City, CA 93930",2
+"Bakersfield, CA 93380",2
+"Commerce, CA 90023",2
+"San Francisco, CA 94214",2
+"Oakland, CA  94607",2
+"Irvine, CA 92604",2
+"Irvine, CA 92612",2
+"Santa Fe Springs, CA 90607",2
+"Ontario, CA 91762",2
+"Los Alamitos, 90720",2
+"Tracy, 95206",2
+"Riverside, 92507",2
+"San Diego, 92102",2
+"So. San Francisco, 94080",2
+"Rancho Cucamonga, 91730",2
+"Fresno, 93710",2
+"Oakland, Ca 94607",2
+"Pico Rivera, CA 90060",2
+No Data,2
+"Torrance, CA 90505",2
+"Corona,  92880",2
+"Hacenda Heights,  91745",2
+"Bell,  90021",2
+"La Mirada,  90638",2
+"Monterey Park,  91754",2
+"Gardena,  90247",2
+"San Jose,  95311",2
+Imperial,2
+Lakewood,2
+Montebello,2
+Gridley,2
+LOS ANGELES CA. 90021,1
+"BELL, CA 90201",1
+VERNON,1
+"Vernon, CA 93458",1
+"Los Angeles, CA 91355",1
+"Santa Fe Springs, ca 90670",1
+"Madera, CA 92250",1
+"Jurupa Valley, CA 91762",1
+"Corona, CA 92880",1
+"Corona, CA 92992",1
+"Long Beach, CA 90603",1
+"Los Angeles, CA 90028",1
+"Upland, CA 91786",1
+"Ceresa, CA 95307",1
+"Ceres, CA 9537",1
+"Riverside, CA 92618",1
+"Los Angeles, CA 94513",1
+"Pico Riveria, CA 90660",1
+"Fullerton, CA 92821",1
+"Union City, CA 94587",1
+"Stockton, CA 05207",1
+"Yuba CIty, CA 95993",1
+"San Francisco, CA 91424",1
+"Freno, CA 93721",1
+"Modesto, CA",1
+"Milpitas, CA 95185",1
+"Pleasanton Grove, CA  95668",1
+"Stockton, CA",1
+"Sacramento, CA  95823",1
+"Sacramento, CA  95816",1
+"Sunnyvale, CA",1
+"Garden Grove, CA 9840",1
+"Rowland Heights, CA 91748",1
+"Watsonville, CA 95948",1
+"Fresno, CA",1
+"Fresno, CA 93712",1
+"Hanford, 93250",1
+"Anaheim, 92805",1
+"Soquel, 95077",1
+"Vernon, 90068",1
+"Commerce, 90021",1
+"Irvindale, 91706",1
+"Salinas,93906",1
+"Venon, 90058",1
+"Chulta Vista, 91911",1
+"San Francisco, 94080",1
+"Atwater, 95307",1
+"San Diego, CA 92102",1
+"Los Angeles, 90027",1
+"Chula Visat, 91911",1
+"Lompoc, CA 93436",1
+"South San Francisco, Ca. 94080",1
+"Bakersfield, 93311",1
+"San Jose, CA 95722",1
+Tracy 95337,1
+"San Jose, CA 93021",1
+"San Jose, CA 9512",1
+"Ontario, CA 91791",1
+"Tulare, CA 93724",1
+"West Sacramento, CA",1
+"West Sacramento,CA 95691",1
+"West Sacramento, CA95691",1
+"Tustin, CA 93458",1
+"South San Francisco, 64080",1
+"Riverside, CA 92318",1
+"Santa Fe Springs, CA 90040",1
+"Sangr, CA 93657",1
+"Santa Fe Spring, CA 90670",1
+"Stockton, CA 95806",1
+"Anaheim, CA  92801",1
+"Los Angeles, CA 91932",1
+"Anaheim, CA 92802",1
+"Buena Park, CA 93651",1
+"Vernon, CA 93013",1
+"Vernon, CA 90059",1
+"Santa Fe Springs, CA 90070",1
+"Sacramento, 95821",1
+Rancho Cordova 95742,1
+"Merced, CA",1
+"Anaheim, CA 9801",1
+"Cerres, CA 95307",1
+"Ceres, CA",1
+"Visalia, Ca 93291",1
+"Ceres, CA 95302",1
+"Mariposa, CA 95335",1
+Plymouth  95669,1
+"Torrance, CA 92501",1
+"Hollister, CA",1
+"South Gate, CA 90286",1
+"West Hollywood, CA 90045",1
+"Los Angeles,CA 90021",1
+"City of Industry,  91246",1
+"Reedley,  93657",1
+"Vernon,  90068",1
+"Santa Fe Springs,  91670",1
+"Redondo Beach,  90278",1
+"San Juan pistrano,  92674",1
+"Vernon,  90054",1
+"Los Angeles,  90057",1
+"Corona,  91016",1
+"Dominguez Hills,  90220",1
+"Oxnard,  93030",1
+"Modesto,  93625",1
+"San Jose,  95418",1
+"San Jose,  95013",1
+"Atwater,  92590",1
+"Visalia,  93220",1
+Elk Grove 95756,1
+San Francisco 94080,1
+"Modesto,  95358",1
+La Habra,1
+Pasadena,1
+Carson,1

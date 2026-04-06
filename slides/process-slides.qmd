@@ -1,0 +1,256 @@
+---
+title: "Exploring CA Pesticide Residue Data with Agentic Coding"
+subtitle: "A demo of the Claude Code workflow"
+author: "Emmett Reynier"
+date: "2026-04-06"
+format:
+  revealjs:
+    theme: default
+    slide-number: true
+    transition: fade
+    scrollable: true
+---
+
+## What is this?
+
+- A **live demo** of agentic coding with Claude Code
+- Goal: download, clean, and explore California pesticide residue data
+- Everything in this project --- code, slides, analysis --- is built collaboratively with an AI coding agent
+
+## The data
+
+- **Source:** California Department of Pesticide Regulation (CDPR)
+- Food samples collected at retail locations statewide and tested for pesticide residues
+- **Years available:** 2020--2023
+- Format varies: Excel files (2020--2022), PDF report + raw data (2023)
+
+## Our workflow
+
+1. **Discover** --- confirm available years from the CDPR reports directory
+2. **Download** --- fetch raw Excel/CSV files for all years
+3. **Explore** --- read raw files and document their structure
+4. **Harmonize** --- standardize across years, combine into one file
+5. **Analyze** --- descriptive tables and figures
+
+## How the agentic workflow operates
+
+- We give Claude Code a **project brief** via `CLAUDE.md` and `README.md`
+- Each task follows: **Plan > Review > Implement**
+- Claude proposes a plan, we approve (or revise), then it writes the code
+- The agent reads files, runs shell commands, writes code, and commits --- all from the CLI
+
+## Progress tracker
+
+| Step | Status |
+|------|--------|
+| Initialize repo & write README | Done |
+| Create `CLAUDE.md` project instructions | Done |
+| Set up this slide deck | Done |
+| Write implementation plan | Done |
+| Discover & download data | Done |
+| Explore & harmonize | Done |
+| Descriptive analysis | Done |
+
+# Results {background-color="#2a5a8a"}
+
+## The dataset at a glance
+
+- **42,046 records** across **13,316 unique samples** (2020--2023)
+- ~2,900--3,600 samples per year (growing over time)
+- 10,729 "No Data" rows in 2020--2022 recoded as non-detections
+- Sampled at retail stores, wholesale markets, distributors, and roadside stands across California
+
+## Foods sampled (top 10) {.smaller}
+
+| Commodity | Samples | Records |
+|-----------|---------|---------|
+| Tomato | 387 | 1,057 |
+| Cucumber | 356 | 1,109 |
+| Spinach | 344 | 1,836 |
+| Apple | 328 | 1,214 |
+| Blackberry | 307 | 1,120 |
+| Blueberry | 305 | 1,028 |
+| Bell Peppers | 291 | 1,109 |
+| Grapes | 290 | 1,499 |
+| Chili Peppers | 284 | 1,047 |
+| Peach | 282 | 1,166 |
+
+## Domestic vs. imported samples
+
+![](../output/figures/domestic_vs_imported.png)
+
+## Pesticide detection rates {.smaller}
+
+**Overall: 63.2%** of samples (8,410 of 13,316) had at least one pesticide detected. Rates vary substantially by commodity:
+
+- Peaches: **95.0%** detection rate
+- Grapes: **91.4%**
+- Spinach: **88.1%**
+- Apples: **82.3%**
+- Chili peppers: **80.3%**
+- Tomatoes: **61.0%**
+
+But only **1.02%** of detections exceed EPA tolerance levels.
+
+## Top 20 most detected pesticides
+
+![](../output/figures/top_pesticides.png)
+
+## Residue concentration distribution
+
+![](../output/figures/residue_distribution.png)
+
+Median detected concentration: **0.054 PPM**; 99th percentile: **3.5 PPM**
+
+## Multi-residue co-detections
+
+![](../output/figures/multi_residue.png)
+
+Among samples with any detection: median of **3 pesticides** per sample; 213 samples had 10+ distinct pesticides (max: 16).
+
+## Organic vs. conventional
+
+| Status | Samples | Detection rate |
+|--------|---------|---------------|
+| Conventional | 12,174 | 67.6% |
+| Organic | 1,142 | 16.3% |
+
+Organic produce has much lower detection rates, but 1 in 6 organic samples still had at least one pesticide detected.
+
+## Sample counts by ZIP code
+
+![](../output/figures/sampling_count_map.png){height=550}
+
+Sampling concentrated in Central Valley and LA-area distribution hubs.
+
+## Sampling intensity per capita
+
+![](../output/figures/sampling_map.png){height=550}
+
+Wholesale/distribution ZIPs (low population, many samples) show high per-capita rates.
+
+## Seasonality of sampling
+
+![](../output/figures/seasonality.png)
+
+## Yearly totals
+
+| Year | Samples | Detections | Detection rate | Records |
+|------|---------|------------|----------------|---------|
+| 2020 | 2,892 | 1,884 | 65.1% | 9,335 |
+| 2021 | 3,444 | 2,146 | 62.3% | 10,942 |
+| 2022 | 3,348 | 2,130 | 63.6% | 10,539 |
+| 2023 | 3,632 | 2,250 | 61.9% | 11,230 |
+
+Detection rates are stable across years (~62--65%).
+
+## Data quality summary
+
+- **No negative residue values**; no values above 1,000 PPM
+- **10,729 "No Data" rows** in 2020--2022 recoded as NON-DETECT
+- **Row counts match** perfectly through harmonization (42,046 in = 42,046 out)
+- Organic labels required cleaning: YES/NO vs 1/0 across years
+- Site type labels had spelling variants (3 versions of "Chain Distributor")
+- 2023 file had a different header structure (title row before column names)
+- City names are inconsistent (some include state + ZIP, some don't)
+- Initial detection rate was **inflated** (89.6%) because "No Data" rows were counted as detections; corrected to **63.2%** after recoding as non-detections
+
+# Process {background-color="#2a5a8a"}
+
+## Prompt log (1/3) {.smaller}
+
+### Prompt 1
+
+> **Emmett:** *We are testing out agentic coding with our lab and this is an example project. Create slides using Quarto as we go describing the process and results. Add this instruction to CLAUDE.md and create the first few slides.*
+
+> **Claude:** Proposed a plan (update CLAUDE.md, create reveal.js deck with intro/workflow/status slides). After approval, implemented both.
+
+### Prompt 2
+
+> **Emmett:** *Can you track my prompts and your responses as well in that deck?*
+
+> **Claude:** Updated CLAUDE.md to include prompt-logging instruction and added this running log to the slide deck.
+
+### Prompt 3
+
+> **Emmett:** *Let's get started with the planning process. Create a plan to implement what we described in the README. Put it in its own `plan.md` file.*
+
+> **Claude:** Asked three clarifying questions (example scripts, 2023 PDF vs raw data, geocoding approach). After getting answers, wrote `plan.md` with: directory structure, five pipeline steps, package choices, and a risk/contingency table.
+
+## Prompt log (2/3) {.smaller}
+
+### Prompt 4
+
+> **Emmett:** *What other descriptive figures or statistics might be good checks? Is there anything in the plan that is unclear or underbaked?*
+
+> **Claude:** Suggested additions: duplicate detection, multi-residue counts, exceedance rates, top pesticides, organic vs. conventional, outlier scans, cross-tabs. Flagged weak spots: explore output should persist to a file, no validation between harmonize and analyze, map is risky, discover needs pagination handling.
+
+### Prompt 5
+
+> **Emmett:** *Add those to the plan. Make console outputs persistent .md files. Descriptive stats serve as validation, but find ways to validate the first few steps --- compare row counts. The reports page is paginated, deal with it.*
+
+> **Claude:** Rewrote `plan.md`: added `output/logs/` for persistent `.md` logs at every step, validation checks to Steps 2--4, expanded Step 5 with six analysis themes.
+
+## Prompt log (3/3) {.smaller}
+
+### Prompt 6
+
+> **Emmett:** *Ok start implementing the plan. Don't forget to update the slides at major milestones.*
+
+> **Claude:** Implemented all five pipeline steps in sequence:
+
+> 1. Scraped CDPR reports directory, confirmed 4 years (2020--2023)
+> 2. Downloaded 4 xlsx files (870 KB -- 1.1 MB each), validated as real xlsx
+> 3. Explored all files --- discovered 2023 had different header structure, documented column differences across years, found address/tolerance/organic columns
+> 4. Harmonized: renamed column variants, cleaned organic labels (YES/NO vs 1/0) and site type spelling, row-bind into 42,046-row combined dataset, validated row counts
+> 5. Produced 5 figures and 13 tables covering foods, detections, multi-residue, locations, time, and data quality
+
+> Iterated when issues surfaced: fixed 2023 header offset, cleaned organic and site-type inconsistencies after initial analysis revealed them.
+
+## Prompt log (4/4) {.smaller}
+
+### Prompt 7
+
+> **Emmett:** *Can you add the overall detection rate to the slides?*
+
+> **Claude:** Computed 89.6% and added it. (This turned out to be wrong.)
+
+### Prompt 8
+
+> **Emmett:** *A different instance of Claude got 64.6%. Double check your detection rate calculations.*
+
+> **Claude:** Investigated and found 10,729 rows in 2020--2022 with "No Data" in the pesticide column being counted as detections. Initially dropped them; Emmett corrected that these should be treated as non-detections instead. Recoded "No Data" → "NON-DETECT", bringing the overall detection rate to **63.2%**. Updated all downstream numbers and slides.
+
+### Prompts 9--10
+
+> **Emmett:** *Add the overall detection rate to the slides.* Then: *What happened to the maps?*
+
+> **Claude:** Proposed three approaches (city-level, address, ZIP code). Emmett chose ZIP-level with population normalization via Census data.
+
+### Prompt 11
+
+> **Emmett:** *Do the geocoding at the ZIP level. Use sf and tigris for the map. Get ZIP-level population from the census via tidycensus... actually just download from the census directly.*
+
+> **Claude:** Downloaded ZCTA population from the Census API (no key needed), extracted ZIPs from city names for 2020--2022 (99%+ coverage), got ZCTA boundaries via `tigris`, and produced two choropleth maps: raw sample counts and samples per 10k population.
+
+## What the agent did well
+
+- Discovered the 2023 file had a **different header structure** and adapted
+- Caught **inconsistent categorical coding** (organic, site types) and fixed it
+- Validated row counts at every step
+- Surfaced **meaningful descriptive patterns** (high detection rates, organic differences)
+
+## What required human guidance
+
+- Whether to use the PDF report or raw data for 2023
+- Which additional descriptive checks to include
+- Instruction to persist logs to `.md` files (not just console)
+- Reminder to validate early pipeline steps (not just analysis)
+
+## Takeaways for agentic coding
+
+1. **Start with a clear brief** --- `CLAUDE.md` + `README.md` set the context
+2. **Plan before implementing** --- the plan review caught gaps (validation, pagination, organic labels)
+3. **Iterate** --- the agent found and fixed data issues during analysis, then re-ran
+4. **Trust but verify** --- row count checks and persistent logs make the pipeline auditable
+5. **Human judgment still matters** --- the agent proposes, the human decides

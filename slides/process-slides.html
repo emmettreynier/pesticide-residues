@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="process-slides_files/libs/clipboard/clipboard.min.js"></script>
+<script src="process-slides_files/libs/quarto-html/tabby.min.js"></script>
+<script src="process-slides_files/libs/quarto-html/popper.min.js"></script>
+<script src="process-slides_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="process-slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="process-slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="process-slides_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.32">
+
+  <meta name="author" content="Emmett Reynier">
+  <meta name="dcterms.date" content="2026-04-06">
+  <title>Exploring CA Pesticide Residue Data with Agentic Coding</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="process-slides_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="process-slides_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="process-slides_files/libs/revealjs/dist/theme/quarto-f563837468303362081e247dddd440d0.css">
+  <link href="process-slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="process-slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="process-slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="process-slides_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Exploring CA Pesticide Residue Data with Agentic Coding</h1>
+  <p class="subtitle">A demo of the Claude Code workflow</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Emmett Reynier 
+</div>
+</div>
+</div>
+
+  <p class="date">2026-04-06</p>
+</section>
+<section id="what-is-this" class="slide level2">
+<h2>What is this?</h2>
+<ul>
+<li>A <strong>live demo</strong> of agentic coding with Claude Code</li>
+<li>Goal: download, clean, and explore California pesticide residue data</li>
+<li>Everything in this project — code, slides, analysis — is built collaboratively with an AI coding agent</li>
+</ul>
+</section>
+<section id="the-data" class="slide level2">
+<h2>The data</h2>
+<ul>
+<li><strong>Source:</strong> California Department of Pesticide Regulation (CDPR)</li>
+<li>Food samples collected at retail locations statewide and tested for pesticide residues</li>
+<li><strong>Years available:</strong> 2020–2023</li>
+<li>Format varies: Excel files (2020–2022), PDF report + raw data (2023)</li>
+</ul>
+</section>
+<section id="our-workflow" class="slide level2 scrollable">
+<h2>Our workflow</h2>
+<ol type="1">
+<li><strong>Discover</strong> — confirm available years from the CDPR reports directory</li>
+<li><strong>Download</strong> — fetch raw Excel/CSV files for all years</li>
+<li><strong>Explore</strong> — read raw files and document their structure</li>
+<li><strong>Harmonize</strong> — standardize across years, combine into one file</li>
+<li><strong>Analyze</strong> — descriptive tables and figures</li>
+</ol>
+</section>
+<section id="how-the-agentic-workflow-operates" class="slide level2">
+<h2>How the agentic workflow operates</h2>
+<ul>
+<li>We give Claude Code a <strong>project brief</strong> via <code>CLAUDE.md</code> and <code>README.md</code></li>
+<li>Each task follows: <strong>Plan &gt; Review &gt; Implement</strong></li>
+<li>Claude proposes a plan, we approve (or revise), then it writes the code</li>
+<li>The agent reads files, runs shell commands, writes code, and commits — all from the CLI</li>
+</ul>
+</section>
+<section id="progress-tracker" class="slide level2">
+<h2>Progress tracker</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Initialize repo &amp; write README</td>
+<td>Done</td>
+</tr>
+<tr class="even">
+<td>Create <code>CLAUDE.md</code> project instructions</td>
+<td>Done</td>
+</tr>
+<tr class="odd">
+<td>Set up this slide deck</td>
+<td>Done</td>
+</tr>
+<tr class="even">
+<td>Write implementation plan</td>
+<td>Done</td>
+</tr>
+<tr class="odd">
+<td>Discover &amp; download data</td>
+<td>Done</td>
+</tr>
+<tr class="even">
+<td>Explore &amp; harmonize</td>
+<td>Done</td>
+</tr>
+<tr class="odd">
+<td>Descriptive analysis</td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<section id="results" class="title-slide slide level1 center" data-background-color="#2a5a8a">
+<h1>Results</h1>
+
+</section>
+<section id="the-dataset-at-a-glance" class="slide level2">
+<h2>The dataset at a glance</h2>
+<ul>
+<li><strong>42,046 records</strong> across <strong>13,316 unique samples</strong> (2020–2023)</li>
+<li>~2,900–3,600 samples per year (growing over time)</li>
+<li>10,729 “No Data” rows in 2020–2022 recoded as non-detections</li>
+<li>Sampled at retail stores, wholesale markets, distributors, and roadside stands across California</li>
+</ul>
+</section>
+<section id="foods-sampled-top-10" class="slide level2 smaller">
+<h2>Foods sampled (top 10)</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Commodity</th>
+<th>Samples</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tomato</td>
+<td>387</td>
+<td>1,057</td>
+</tr>
+<tr class="even">
+<td>Cucumber</td>
+<td>356</td>
+<td>1,109</td>
+</tr>
+<tr class="odd">
+<td>Spinach</td>
+<td>344</td>
+<td>1,836</td>
+</tr>
+<tr class="even">
+<td>Apple</td>
+<td>328</td>
+<td>1,214</td>
+</tr>
+<tr class="odd">
+<td>Blackberry</td>
+<td>307</td>
+<td>1,120</td>
+</tr>
+<tr class="even">
+<td>Blueberry</td>
+<td>305</td>
+<td>1,028</td>
+</tr>
+<tr class="odd">
+<td>Bell Peppers</td>
+<td>291</td>
+<td>1,109</td>
+</tr>
+<tr class="even">
+<td>Grapes</td>
+<td>290</td>
+<td>1,499</td>
+</tr>
+<tr class="odd">
+<td>Chili Peppers</td>
+<td>284</td>
+<td>1,047</td>
+</tr>
+<tr class="even">
+<td>Peach</td>
+<td>282</td>
+<td>1,166</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="domestic-vs.-imported-samples" class="slide level2">
+<h2>Domestic vs.&nbsp;imported samples</h2>
+
+<img data-src="../output/figures/domestic_vs_imported.png" class="r-stretch"></section>
+<section id="pesticide-detection-rates" class="slide level2 smaller">
+<h2>Pesticide detection rates</h2>
+<p><strong>Overall: 63.2%</strong> of samples (8,410 of 13,316) had at least one pesticide detected. Rates vary substantially by commodity:</p>
+<ul>
+<li>Peaches: <strong>95.0%</strong> detection rate</li>
+<li>Grapes: <strong>91.4%</strong></li>
+<li>Spinach: <strong>88.1%</strong></li>
+<li>Apples: <strong>82.3%</strong></li>
+<li>Chili peppers: <strong>80.3%</strong></li>
+<li>Tomatoes: <strong>61.0%</strong></li>
+</ul>
+<p>But only <strong>1.02%</strong> of detections exceed EPA tolerance levels.</p>
+</section>
+<section id="top-20-most-detected-pesticides" class="slide level2">
+<h2>Top 20 most detected pesticides</h2>
+
+<img data-src="../output/figures/top_pesticides.png" class="r-stretch"></section>
+<section id="residue-concentration-distribution" class="slide level2">
+<h2>Residue concentration distribution</h2>
+
+<img data-src="../output/figures/residue_distribution.png" class="r-stretch"><p>Median detected concentration: <strong>0.054 PPM</strong>; 99th percentile: <strong>3.5 PPM</strong></p>
+</section>
+<section id="multi-residue-co-detections" class="slide level2">
+<h2>Multi-residue co-detections</h2>
+
+<img data-src="../output/figures/multi_residue.png" class="r-stretch"><p>Among samples with any detection: median of <strong>3 pesticides</strong> per sample; 213 samples had 10+ distinct pesticides (max: 16).</p>
+</section>
+<section id="organic-vs.-conventional" class="slide level2">
+<h2>Organic vs.&nbsp;conventional</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Status</th>
+<th>Samples</th>
+<th>Detection rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Conventional</td>
+<td>12,174</td>
+<td>67.6%</td>
+</tr>
+<tr class="even">
+<td>Organic</td>
+<td>1,142</td>
+<td>16.3%</td>
+</tr>
+</tbody>
+</table>
+<p>Organic produce has much lower detection rates, but 1 in 6 organic samples still had at least one pesticide detected.</p>
+</section>
+<section id="sample-counts-by-zip-code" class="slide level2">
+<h2>Sample counts by ZIP code</h2>
+<p><img data-src="../output/figures/sampling_count_map.png" height="550"></p>
+<p>Sampling concentrated in Central Valley and LA-area distribution hubs.</p>
+</section>
+<section id="sampling-intensity-per-capita" class="slide level2">
+<h2>Sampling intensity per capita</h2>
+<p><img data-src="../output/figures/sampling_map.png" height="550"></p>
+<p>Wholesale/distribution ZIPs (low population, many samples) show high per-capita rates.</p>
+</section>
+<section id="seasonality-of-sampling" class="slide level2">
+<h2>Seasonality of sampling</h2>
+
+<img data-src="../output/figures/seasonality.png" class="r-stretch"></section>
+<section id="yearly-totals" class="slide level2">
+<h2>Yearly totals</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Samples</th>
+<th>Detections</th>
+<th>Detection rate</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2020</td>
+<td>2,892</td>
+<td>1,884</td>
+<td>65.1%</td>
+<td>9,335</td>
+</tr>
+<tr class="even">
+<td>2021</td>
+<td>3,444</td>
+<td>2,146</td>
+<td>62.3%</td>
+<td>10,942</td>
+</tr>
+<tr class="odd">
+<td>2022</td>
+<td>3,348</td>
+<td>2,130</td>
+<td>63.6%</td>
+<td>10,539</td>
+</tr>
+<tr class="even">
+<td>2023</td>
+<td>3,632</td>
+<td>2,250</td>
+<td>61.9%</td>
+<td>11,230</td>
+</tr>
+</tbody>
+</table>
+<p>Detection rates are stable across years (~62–65%).</p>
+</section>
+<section id="data-quality-summary" class="slide level2">
+<h2>Data quality summary</h2>
+<ul>
+<li><strong>No negative residue values</strong>; no values above 1,000 PPM</li>
+<li><strong>10,729 “No Data” rows</strong> in 2020–2022 recoded as NON-DETECT</li>
+<li><strong>Row counts match</strong> perfectly through harmonization (42,046 in = 42,046 out)</li>
+<li>Organic labels required cleaning: YES/NO vs 1/0 across years</li>
+<li>Site type labels had spelling variants (3 versions of “Chain Distributor”)</li>
+<li>2023 file had a different header structure (title row before column names)</li>
+<li>City names are inconsistent (some include state + ZIP, some don’t)</li>
+<li>Initial detection rate was <strong>inflated</strong> (89.6%) because “No Data” rows were counted as detections; corrected to <strong>63.2%</strong> after recoding as non-detections</li>
+</ul>
+</section></section>
+<section>
+<section id="process" class="title-slide slide level1 center" data-background-color="#2a5a8a">
+<h1>Process</h1>
+
+</section>
+<section id="prompt-log-13" class="slide level2 smaller">
+<h2>Prompt log (1/3)</h2>
+<h3 id="prompt-1">Prompt 1</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>We are testing out agentic coding with our lab and this is an example project. Create slides using Quarto as we go describing the process and results. Add this instruction to CLAUDE.md and create the first few slides.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Proposed a plan (update CLAUDE.md, create reveal.js deck with intro/workflow/status slides). After approval, implemented both.</p>
+</blockquote>
+<h3 id="prompt-2">Prompt 2</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>Can you track my prompts and your responses as well in that deck?</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Updated CLAUDE.md to include prompt-logging instruction and added this running log to the slide deck.</p>
+</blockquote>
+<h3 id="prompt-3">Prompt 3</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>Let’s get started with the planning process. Create a plan to implement what we described in the README. Put it in its own <code>plan.md</code> file.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Asked three clarifying questions (example scripts, 2023 PDF vs raw data, geocoding approach). After getting answers, wrote <code>plan.md</code> with: directory structure, five pipeline steps, package choices, and a risk/contingency table.</p>
+</blockquote>
+</section>
+<section id="prompt-log-23" class="slide level2 smaller">
+<h2>Prompt log (2/3)</h2>
+<h3 id="prompt-4">Prompt 4</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>What other descriptive figures or statistics might be good checks? Is there anything in the plan that is unclear or underbaked?</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Suggested additions: duplicate detection, multi-residue counts, exceedance rates, top pesticides, organic vs.&nbsp;conventional, outlier scans, cross-tabs. Flagged weak spots: explore output should persist to a file, no validation between harmonize and analyze, map is risky, discover needs pagination handling.</p>
+</blockquote>
+<h3 id="prompt-5">Prompt 5</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>Add those to the plan. Make console outputs persistent .md files. Descriptive stats serve as validation, but find ways to validate the first few steps — compare row counts. The reports page is paginated, deal with it.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Rewrote <code>plan.md</code>: added <code>output/logs/</code> for persistent <code>.md</code> logs at every step, validation checks to Steps 2–4, expanded Step 5 with six analysis themes.</p>
+</blockquote>
+</section>
+<section id="prompt-log-33" class="slide level2 smaller scrollable">
+<h2>Prompt log (3/3)</h2>
+<h3 id="prompt-6">Prompt 6</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>Ok start implementing the plan. Don’t forget to update the slides at major milestones.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Implemented all five pipeline steps in sequence:</p>
+</blockquote>
+<ol type="1">
+<li class="fragment">Scraped CDPR reports directory, confirmed 4 years (2020–2023)</li>
+<li class="fragment">Downloaded 4 xlsx files (870 KB – 1.1 MB each), validated as real xlsx</li>
+<li class="fragment">Explored all files — discovered 2023 had different header structure, documented column differences across years, found address/tolerance/organic columns</li>
+<li class="fragment">Harmonized: renamed column variants, cleaned organic labels (YES/NO vs 1/0) and site type spelling, row-bind into 42,046-row combined dataset, validated row counts</li>
+<li class="fragment">Produced 5 figures and 13 tables covering foods, detections, multi-residue, locations, time, and data quality</li>
+</ol>
+<blockquote>
+<p>Iterated when issues surfaced: fixed 2023 header offset, cleaned organic and site-type inconsistencies after initial analysis revealed them.</p>
+</blockquote>
+</section>
+<section id="prompt-log-44" class="slide level2 smaller">
+<h2>Prompt log (4/4)</h2>
+<h3 id="prompt-7">Prompt 7</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>Can you add the overall detection rate to the slides?</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Computed 89.6% and added it. (This turned out to be wrong.)</p>
+</blockquote>
+<h3 id="prompt-8">Prompt 8</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>A different instance of Claude got 64.6%. Double check your detection rate calculations.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Investigated and found 10,729 rows in 2020–2022 with “No Data” in the pesticide column being counted as detections. Initially dropped them; Emmett corrected that these should be treated as non-detections instead. Recoded “No Data” → “NON-DETECT”, bringing the overall detection rate to <strong>63.2%</strong>. Updated all downstream numbers and slides.</p>
+</blockquote>
+<h3 id="prompts-910">Prompts 9–10</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>Add the overall detection rate to the slides.</em> Then: <em>What happened to the maps?</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Proposed three approaches (city-level, address, ZIP code). Emmett chose ZIP-level with population normalization via Census data.</p>
+</blockquote>
+<h3 id="prompt-11">Prompt 11</h3>
+<blockquote>
+<p><strong>Emmett:</strong> <em>Do the geocoding at the ZIP level. Use sf and tigris for the map. Get ZIP-level population from the census via tidycensus… actually just download from the census directly.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>Claude:</strong> Downloaded ZCTA population from the Census API (no key needed), extracted ZIPs from city names for 2020–2022 (99%+ coverage), got ZCTA boundaries via <code>tigris</code>, and produced two choropleth maps: raw sample counts and samples per 10k population.</p>
+</blockquote>
+</section>
+<section id="what-the-agent-did-well" class="slide level2">
+<h2>What the agent did well</h2>
+<ul>
+<li>Discovered the 2023 file had a <strong>different header structure</strong> and adapted</li>
+<li>Caught <strong>inconsistent categorical coding</strong> (organic, site types) and fixed it</li>
+<li>Validated row counts at every step</li>
+<li>Surfaced <strong>meaningful descriptive patterns</strong> (high detection rates, organic differences)</li>
+</ul>
+</section>
+<section id="what-required-human-guidance" class="slide level2">
+<h2>What required human guidance</h2>
+<ul>
+<li>Whether to use the PDF report or raw data for 2023</li>
+<li>Which additional descriptive checks to include</li>
+<li>Instruction to persist logs to <code>.md</code> files (not just console)</li>
+<li>Reminder to validate early pipeline steps (not just analysis)</li>
+</ul>
+</section>
+<section id="takeaways-for-agentic-coding" class="slide level2 scrollable">
+<h2>Takeaways for agentic coding</h2>
+<ol type="1">
+<li><strong>Start with a clear brief</strong> — <code>CLAUDE.md</code> + <code>README.md</code> set the context</li>
+<li><strong>Plan before implementing</strong> — the plan review caught gaps (validation, pagination, organic labels)</li>
+<li><strong>Iterate</strong> — the agent found and fixed data issues during analysis, then re-ran</li>
+<li><strong>Trust but verify</strong> — row count checks and persistent logs make the pipeline auditable</li>
+<li><strong>Human judgment still matters</strong> — the agent proposes, the human decides</li>
+</ol>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="process-slides_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="process-slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="process-slides_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="process-slides_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="process-slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="process-slides_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="process-slides_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="process-slides_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="process-slides_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="process-slides_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
