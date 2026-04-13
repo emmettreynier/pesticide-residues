@@ -155,6 +155,32 @@ Detection rates are stable across years (~62--65%).
 - City names are inconsistent (some include state + ZIP, some don't)
 - Initial detection rate was **inflated** (89.6%) because "No Data" rows were counted as detections; corrected to **63.2%** after recoding as non-detections
 
+## Detection rates & concentrations by origin {.smaller}
+
+![](../output/figures/origin_detection_and_concentration.png)
+
+Origins with ≥50 samples. Panel A: Wilson 95% CIs. Panel B: median and IQR (log scale).
+
+::: {.notes}
+Wide variation across origins: Chile (87%) vs. Canada (38%) detection rates. Conditional concentrations also differ — Idaho and Chile show high median PPM, while China and Honduras are very low. This cross-origin variation in both the extensive and intensive margins of pesticide exposure could serve as an instrument for identifying health effects of pesticide residues, leveraging differences in origin-country pesticide regulations and application practices.
+:::
+
+## Do food origins vary by region? {.smaller}
+
+::: {layout-ncol=2}
+![](../output/figures/region_map.png){height=400}
+
+![](../output/figures/origin_shares_by_region.png){height=400}
+:::
+
+Some regional variation: SoCal has more Mexico-origin and Washington produce; Bay Area has more California-origin; Central Valley is in between. But the differences are modest — the big three (Mexico, California, United States) dominate everywhere.
+
+## How much is food composition? {.smaller}
+
+![](../output/figures/origin_regression_coefs.png)
+
+LPM: detection ~ origin, progressively adding commodity FE, year FE, and organic status. Ref: United States. Commodity FEs absorb some origin variation (Washington, Chile shrink), but many origins **strengthen** (Mexico, Costa Rica, Guatemala, Ecuador). Organic status (−53pp) further shifts some coefficients — China-mainland drops to −27pp, suggesting part of its low detection rate reflects non-organic-labeled imports that still have low residues.
+
 # Process {background-color="#2a5a8a"}
 
 ## Prompt log (1/3) {.smaller}
@@ -232,6 +258,32 @@ Detection rates are stable across years (~62--65%).
 > **Emmett:** *Do the geocoding at the ZIP level. Use sf and tigris for the map. Get ZIP-level population from the census via tidycensus... actually just download from the census directly.*
 
 > **Claude:** Downloaded ZCTA population from the Census API (no key needed), extracted ZIPs from city names for 2020--2022 (99%+ coverage), got ZCTA boundaries via `tigris`, and produced two choropleth maps: raw sample counts and samples per 10k population.
+
+## Prompt log (5/5) {.smaller}
+
+### Prompt 12
+
+> **Emmett:** *Make a plot showing detection rates and concentrations conditional on detection by food origin. Could this be an opportunity to identify pesticide health effects using variation in origin-country pesticide regimes?*
+
+> **Claude:** Created `R/07-origin-residues.R` producing a two-panel figure: (A) detection rates with Wilson CIs, (B) median concentration with IQR, both by origin (≥50 samples). Found wide variation — Chile 87% vs. Canada 38% detection; Idaho and Chile high conditional PPM, China and Honduras very low. Added slide with speaker notes on the identification strategy.
+
+### Prompt 13
+
+> **Emmett:** *How much of those origin differences can be explained by food type? Run a regression with `fixest` — detection on origin + commodity FEs — and plot the coefficients.*
+
+> **Claude:** Created `R/08-origin-regression.R` with three LPM specs (origin only → + commodity FE → + commodity + year FE). Key finding: commodity FEs explain a lot of variation (R² jumps from 2% to 33%), but many origin coefficients actually **strengthen** after conditioning (Mexico, Costa Rica, Guatemala, Honduras, Ecuador) — composition was masking origin effects, not driving them. Plotted origin coefficients before/after and commodity FEs (top/bottom 15).
+
+### Prompt 15
+
+> **Emmett:** *Do food origins vary by region? Define Coastal SoCal, Bay Area/NorCal, and Central Valley regions. Plot a map for validation, then compute origin shares by region.*
+
+> **Claude:** Used the COUNTY column (100% coverage) to assign all 13,316 samples to three regions. Produced a county-level validation map and a grouped bar chart of origin shares. Regional differences exist but are modest — SoCal gets more Mexico/Washington produce, Bay Area more California-origin, but the top three origins dominate everywhere (~85% of samples in each region).
+
+### Prompt 14
+
+> **Emmett:** *Remove the commodity FE plot. Add more specs to the regression — show year FE as a separate step, and think of another variable correlated with both origin and detection.*
+
+> **Claude:** Suggested organic status as a confounder (0% organic from China/Honduras vs 14% from Peru). Updated regression to four progressive specs: (1) origin only, (2) + commodity FE, (3) + year FE, (4) + organic. Organic has a −53pp coefficient and bumps R² from 33% to 42%. Most origin coefficients survive all four specs; some (China-mainland) shift further after the organic control.
 
 ## What the agent did well
 
