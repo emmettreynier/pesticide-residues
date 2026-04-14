@@ -12,3 +12,8 @@ Here is a rough outline of our plan:
    - Pesticide detections: counts of any detection, mean conditional on detection, possibly aggregated into pesticide classes    
    - Locations sampled from: types of stores and a map of them  
    - Time: the time of year samples were taken, time series with counts of samples  
+
+
+The USDA has a similar national program (or at least, from a number of states). We should try to download and harmonize these data, which are available for many more years than the CA data. Zip files are available here:
+
+https://www.ams.usda.gov/datasets/pdp/pdpdata
